@@ -1,2 +1,3 @@
-# argamak
-argamak.com.tr web sitesi
+# argamak.com.tr
+
+Argamak web sitesi. Yazılar `tasi.py` ile hazırlanır.

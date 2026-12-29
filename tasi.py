@@ -4,7 +4,7 @@ import sys,json,re,html,os,urllib.request,urllib.parse,pathlib
 from bs4 import BeautifulSoup,Comment
 K,C,Y=sys.argv[1],pathlib.Path(sys.argv[2]),pathlib.Path(sys.argv[3])
 ESKI,YENI='cengizolmez.com','https://argamak.com.tr'
-CIKAR={'spss-kurulumu-windows-ve-mac','amos-kurulumu'}
+CIKAR={'spss-kurulumu-windows-ve-mac','amos-kurulumu','akademik-yazilim-ve-araclar','spor-bilimleri-kongre-sempozyum-konferans'}
 IZIN={'p','h2','h3','h4','ul','ol','li','a','img','table','thead','tbody','tr','td','th','strong','b','em','i','sup','sub','br','blockquote','figure','figcaption','hr','caption'}
 rapor={'yazi':[],'gorsel_hata':[],'dis_dosya':[],'cikan_baglanti':[],'bos':[]}
 def al(u):
@@ -27,7 +27,7 @@ def gorsel(src):
     if ESKI not in q.netloc:rapor['gorsel_hata'].append(u);return None
     ad=re.sub(r'[^\w.-]','-',urllib.parse.unquote(q.path).split('/uploads/')[-1].replace('/','-'));h=C/'gorsel'/ad
     if not h.exists():
-        try:d=al(u if K.startswith('http') else q.path);h.parent.mkdir(parents=True,exist_ok=True);h.write_bytes(d)
+        try:d=al(urllib.parse.quote(u,safe=':/?&=%') if K.startswith('http') else q.path);h.parent.mkdir(parents=True,exist_ok=True);h.write_bytes(d)
         except Exception as e:rapor['gorsel_hata'].append(u+' '+str(e)[:60]);return None
     return '../gorsel/'+ad
 def temiz(ham,slug):
@@ -55,10 +55,17 @@ def temiz(ham,slug):
             if not w.get('href') or q.scheme not in('http','https','mailto'):t.unwrap()
             elif ESKI in q.netloc:
                 if yol==slug or not yol:t.unwrap()
+                elif yol.startswith('kategori/'):t['href']='../index.html#testler'
+                elif yol in('iletisim','contact-us'):t['href']='../destek.html'
                 elif yol in KAL:t['href']=f'../{yol}/'
                 elif re.search(r'\.(png|jpe?g|gif|webp)$',yol,re.I):t.unwrap()
                 else:rapor['dis_dosya' if '.' in yol.split('/')[-1] else 'cikan_baglanti'].append(f'{slug}: {u}');t.unwrap()
             else:t['href']=u
+    for x in s(string=re.compile('Haberdar Olmak İçin',re.I)):
+        p=x.find_parent(['p','h2','h3','h4','li','figure']);(p if p and len(p.get_text())<90 else x).extract()
+    for x in s(string=re.compile(r'uygulamasını')):
+        p=x.find_parent('p')
+        if p and 'mega.nz' in str(p):p.decompose()
     for t in s('table'):
         d=s.new_tag('div');d['class']='kay';t.wrap(d)
     for t in s(['p','li','h2','h3','h4','figure','strong','em']):
@@ -74,7 +81,7 @@ adres=[]
 for p in P:
     g=p['slug']
     if g in CIKAR:continue
-    b=cumle(html.unescape(BeautifulSoup(p['title']['rendered'],'html.parser').get_text()).strip());ic=temiz(p['content']['rendered'],g);duz=BeautifulSoup(ic,'html.parser').get_text(' ',strip=True)
+    b=cumle(html.unescape(BeautifulSoup(p['title']['rendered'],'html.parser').get_text()).strip()).replace(' ’','’');ic=temiz(p['content']['rendered'],g);duz=BeautifulSoup(ic,'html.parser').get_text(' ',strip=True)
     if len(duz)<200:rapor['bos'].append(g)
     oz=html.escape(re.sub(r'\s+',' ',duz)[:155].rsplit(' ',1)[0],quote=True)
     d=C/g;d.mkdir(parents=True,exist_ok=True)
