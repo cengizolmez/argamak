@@ -7,10 +7,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install beautifulsoup4
-      - run: python tasi.py https://cengizolmez.com cikti yonlendirme
+      - run: git config --global user.name "argamak" && git config --global user.email "actions@github.com"
+      # İlk çalışmada eski siteden indirir ve kaynak/ klasöründe saklar. Sonra eski siteye gerek kalmaz.
       - run: |
-          git config user.name "argamak" && git config user.email "actions@github.com"
-          mkdir -p /tmp/y /tmp/e && cp *.html *.css *.svg *.ttf *.webp /tmp/y/ && cp -r cikti/. /tmp/y/ && mv /tmp/y/tasima-raporu.json /tmp/e/ && cp -r yonlendirme/. /tmp/e/
+          if [ -f kaynak/yazilar ]; then python tasi.py kaynak cikti yonlendirme
+          else
+            SAKLA=kaynak python tasi.py https://cengizolmez.com cikti yonlendirme
+            git add kaynak && git commit -qm "Eski yazıların kaynağı saklandı" && git push -q origin HEAD:main
+          fi
+      - run: |
+          mkdir -p /tmp/y /tmp/e && cp *.html *.css *.svg *.ttf *.webp /tmp/y/ && cp -r paylasim sekil /tmp/y/ && cp -r cikti/. /tmp/y/ && mv /tmp/y/tasima-raporu.json /tmp/e/ && cp -r yonlendirme/. /tmp/e/
           for d in yayin:/tmp/y eski-adres:/tmp/e; do
             git checkout --orphan "${d%%:*}" && git rm -rfq --cached . && rm -rf $(ls -A | grep -v '^.git$') && cp -r "${d#*:}"/. . && touch .nojekyll
             git add -A && git commit -qm "Site güncellendi" && git push -f origin "${d%%:*}" && git checkout -qf main
