@@ -54,6 +54,12 @@ HESAP={
 'rast-anaerobik-guc-testi':SADE%(''.join(f'<label>{i}. sprint (sn)<input id="t{i}" inputmode="decimal" value="{v}"></label>' for i,v in enumerate(('4,9','5,0','5,2','5,4','5,5','5,7'),1)),'var t=[1,2,3,4,5,6].map(function(i){return $("t"+i)});if(!(k>0)||t.some(function(x){return !(x>0)})){so.textContent="Ağırlığı ve altı sprint süresini girin.";return}var g=t.map(function(x){return k*1225/(x*x*x)}),a=Math.max.apply(0,g),n=Math.min.apply(0,g),T=t.reduce(function(p,q){return p+q}),o=g.reduce(function(p,q){return p+q})/6;so.innerHTML="<b>En yüksek güç:</b> "+y(a)+" W ("+(a/k).toFixed(1).replace(".",",")+" W/kg)<br><b>En düşük güç:</b> "+y(n)+" W<br><b>Ortalama güç:</b> "+y(o)+" W<br><b>Yorgunluk indeksi:</b> "+((a-n)/T).toFixed(1).replace(".",",")+" W/sn"')}
 HE=r'<p>[^<]*hesaplama (?:aracını|motorunu)[^<]*<em>\(HESAPLAMA ARACI.*?</p>'
 DUZELT=[
+('normallik-testleri-spss',r'<p>[*\s]*Çalışmalarınızda kullanabileceğiniz AMOS.*?</p>',''),
+('normallik-testleri-spss',r'\s*\(kitabı indirebilirsiniz\)',''),
+('1-maksimum-tekrar-testi',r'\s*Temel bir motorik özellik olan <strong><em>kuvvet</em></strong> hakkında ayrıntılı bilgi almak için tıklayınız\.',''),
+('1-maksimum-tekrar-testi',r'<p>1 TM hesaplamak için aşağıdaki “Omni.*?</p>',''),
+('1-maksimum-tekrar-testi',r'\s*Maksimal \(salt\) kuvvet hakkında ayrıntılı bilgi almak için tıklayınız\.',''),
+('1-maksimum-tekrar-testi',r'\s*Relatif(?:<br/>|\s)*kuvvet hakkında ayrıntılı bilgi almak için tıklayınız\.',''),
 ('dayaniklilik-endurance',r'\(190-70\) x 0,7 \+ 70 = 152,6\s*yani 153’tür','(190-75) x 0,7 + 75 = 155,5 yani yaklaşık 156’dır'),
 ('dayaniklilik-endurance',r'<strong>Anaerobik dayanıklılık için:</strong>','<strong>Anaerobik eşiğin tahmini için:</strong>'),
 ('dayaniklilik-endurance',r'Tamamen aerobik çalışma söz konusudur','Enerjinin büyük bölümü aerobik yolla sağlanır'),
