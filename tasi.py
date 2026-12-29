@@ -70,13 +70,13 @@ def temiz(ham,slug):
         d=s.new_tag('div');d['class']='kay';t.wrap(d)
     for t in s(['p','li','h2','h3','h4','figure','strong','em']):
         if not t.get_text(strip=True) and not t.find('img'):t.decompose()
-    return str(s).strip()
+    return str(s).replace('\xa0',' ').strip()
 from parca import UST,ALT
 def on(x):return re.sub(r'href="(?!https?:|#|mailto:)',r'href="../',x)
 def cumle(t):
     if not t.isupper():return t
     t=t.replace('I','ı').replace('İ','i').lower();return {'i':'İ','ı':'I'}.get(t[0],t[0].upper())+t[1:]
-CSS='<style>.yz{max-width:760px;margin:auto}.yz h1{max-width:none;margin-bottom:28px}.yz h2{margin:44px 0 12px;font-size:clamp(24px,3vw,31px)}.yz h3,.yz h4{margin:28px 0 8px;font-size:20px}.yz p,.yz ul,.yz ol{margin:0 0 16px}.yz ul{list-style:disc}.yz ul,.yz ol{padding-left:24px}.yz li{margin-bottom:6px}.yz a{overflow-wrap:anywhere}.yz img{margin:20px auto;border-radius:12px}.yz figure{margin:0}.yz figcaption{font-size:15px;color:var(--soft)}.yz blockquote{margin:20px 0;padding:16px 20px;background:var(--sis);border-radius:12px}.kay{overflow-x:auto;margin:20px 0}.kay table{border-collapse:collapse;width:100%;font-size:15px}.kay td,.kay th{border-bottom:1px solid var(--cizgi);padding:9px 12px 9px 0;text-align:left;vertical-align:top}.video a{display:inline-flex;align-items:center;min-height:50px;padding:8px 22px;border-radius:12px;background:var(--acik);color:var(--ink);font-weight:700;text-decoration:none}</style>'
+CSS='<style>.yz{max-width:760px;margin:auto}.yz h1{max-width:none;margin-bottom:28px}.yz h2{margin:44px 0 12px;font-size:clamp(24px,3vw,31px)}.yz h3,.yz h4{margin:28px 0 8px;font-size:20px}.yz p,.yz ul,.yz ol{margin:0 0 16px}.yz ul{list-style:disc}.yz ul,.yz ol{padding-left:24px}.yz li{margin-bottom:6px}.yz a{overflow-wrap:anywhere}.yz img{margin:20px auto;border-radius:12px}.yz figure{margin:0 0 20px}.yz{overflow-wrap:anywhere}.kay{overflow-wrap:normal}.yz figcaption{font-size:15px;color:var(--soft)}.yz blockquote{margin:20px 0;padding:16px 20px;background:var(--sis);border-radius:12px}.kay{overflow-x:auto;margin:20px 0}.kay table{border-collapse:collapse;width:100%;font-size:15px}.kay td,.kay th{border-bottom:1px solid var(--cizgi);padding:9px 12px 9px 0;text-align:left;vertical-align:top}.video a{display:inline-flex;align-items:center;min-height:50px;padding:8px 22px;border-radius:12px;background:var(--acik);color:var(--ink);font-weight:700;text-decoration:none}</style>'
 adres=[]
 for p in P:
     g=p['slug']
