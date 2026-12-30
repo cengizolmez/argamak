@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Normallik Testleri-Spss | Argamak</title>
+<meta name="description" content="Bir analize başlamadan, ilk yapılması gereken test, normallik testidir. Fakat istatistiğin üstadı Barbara G. Tabachnick ve Linda S. Fidell’in çok sevdiğim"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="canonical" href="https://argamak.com.tr/normallik-testleri-spss/"><meta property="og:title" content="Normallik Testleri-Spss"><meta property="og:description" content="Bir analize başlamadan, ilk yapılması gereken test, normallik testidir. Fakat istatistiğin üstadı Barbara G. Tabachnick ve Linda S. Fidell’in çok sevdiğim"><meta property="og:type" content="article"><meta property="og:locale" content="tr_TR"><meta property="og:url" content="https://argamak.com.tr/normallik-testleri-spss/"><meta property="og:image" content="https://argamak.com.tr/paylasim/genel.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../simge.svg"><link rel="stylesheet" href="../site.css"><style>.yz img{margin:20px auto;border-radius:12px}.yz figure{margin:0 0 20px}.yz figcaption{font-size:15px;color:var(--soft)}.yz{overflow-wrap:anywhere}.yz blockquote{margin:20px 0;padding:16px 20px;background:var(--sis);border-radius:12px}.kay{overflow-x:auto;overflow-wrap:normal;margin:20px 0}.kay table{border-collapse:collapse;width:100%;font-size:15px}.kay td,.kay th{border-bottom:1px solid var(--cizgi);padding:9px 12px 9px 0;text-align:left;vertical-align:top}.video a{display:inline-flex;align-items:center;min-height:50px;padding:8px 22px;border-radius:12px;background:var(--acik);color:var(--ink);font-weight:700;text-decoration:none}.hs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;background:var(--acik);border-radius:18px;padding:22px 24px;margin:20px 0}.hs label{display:grid;gap:4px;font-size:15px;align-content:end}.hs input{font:inherit;font-weight:700;min-height:46px;width:100%;border:1px solid var(--cizgi);border-radius:10px;padding:6px 12px;background:#fff;color:var(--ink)}.hs p{grid-column:1/-1;margin:0;font-size:18px}.eski{background:var(--sis);border-radius:12px;padding:14px 18px;font-size:16px;color:var(--soft)}</style></head><body>
+<header class="u"><div class="w"><a class="lg" href="../index.html"><img src="../argamak-yatay.svg" width="260" height="50" alt="Argamak ana sayfa"></a><nav aria-label="Ana menü"><a href="../yazilar.html">Yazılar</a><a href="../testler.html" aria-current=page>Testler</a><a href="../pys.html">Uygulama</a><a href="../destek.html">Destek</a></nav></div></header>
+<main class="b"><article class="yz"><h1>Normallik Testleri-Spss</h1>
+<p class="eski">Bu yazı 2019 yılında yayımlandı. Güncel kaynaklarla henüz gözden geçirilmedi.</p>
+<p>Bir analize başlamadan, ilk yapılması gereken test, normallik testidir. Fakat istatistiğin üstadı Barbara G. Tabachnick ve Linda S. Fidell’in çok sevdiğim bir sözü var, “Çöp girip, gül çıkmaz””. Yani verilerin önce hatasız düzeltilmesi, organize edilmesi gerek. Hatasız bir analiz yapabilmemiz için öncelikle verilerimizin doğru oluşturulduğundan emin olmalıyız. Ayrıca normallik testlerinin analizini yapacağımız her bir veri setine ayrı ayrı yapılması gerektiğini söylemeliyim. Dolayısıyla binlerce verinin olduğu bir veri setinde sadece analiz edeceğimiz veri setini ayırmamız gerekecektir. Normallik testlerine başlamadan önce verilerin kontrolü ve organizasyonunun (ayırma işlemi) nasıl yapılması gerektiğini öğrenmemiz önemlidir. Bu düzenleme ve organizasyona ait ayrıntılı bilgiye <a href="../split-file-ve-select-cases-komutlari/">buradan</a> ulaşabilirsiniz.</p>
+<p>Bu makalede; boğucu, sıkıcı ve neredeyse gereksiz teorik bilgiden ziyade, alanda ve sahada bize lazım olacak kadarı ile normallik testleri nedir, hangi durumlarda hangi normallik testi kullanılmalı ve normallik testlerinin uygulanması- yorumlanması konuları anlatılacaktır. Hem literatürden hem de tecrübelerden yola çıkarak normallik testlerinin alanda nasıl kullanıldığı konusundaki eksikliği ya da kafa karışıklığını gidermeyi umuyoruz. </p>
+<p>Normallik testleri birçok istatistiksel test için ön gerekliliktir. Çünkü T-Testi, Anova, Pearson Korelasyon Testi gibi parametrik testlerin varsayımı, verilerin normallik gösterdiğidir. Verilerimiz eğer normallik varsayımını sağlamıyorsa, Mann- Whitney-U, Kruskal Wallis Sperman vb. non-parametrik (parametrik olmayan) testlere yönelmemiz doğru olacaktır. Normallik testleri, <em><strong>analitik yöntem</strong></em> ve <em><strong>grafiksel yöntem</strong></em> olmak üzere iki temel boyutta incelenmektedir. </p>
+
+
+
+<h2>1. Normallik Belirlemede Analitik Yöntem</h2>
+<figure>
+<p class="video"><a href="https://www.youtube.com/watch?v=yTG_yLdbHag">Videoyu YouTube’da izleyin</a></p>
+<figcaption>SPSS Analizinde Analitik Yöntem</figcaption></figure>
+
+
+
+
+
+
+<p><em>Shapiro-Wilk</em>, <em>Kolmogorov-Smirnov</em> ve <em>basıklık- çarpıklık (skewness- kurtosis)</em> değerlerinin incelenmesi oldukça objektif ve popüler analitik test yöntemlerdir. Bu yöntemler aşağıda ayrıntılı olarak açıklanacaktır. Analiz sonunda çıkan sonuca göre, verilerimiz normal dağılıyor ya da dağılmıyor diyebiliriz. Açıkçası kongre, sempozyum, savunma vb. ortamlarda net rakamlarla konuşmak araştırmacının işini bir nebze kolaylaştırabilir. </p>
+<p>Fakat çoğu zaman tek bir normallik testi ile karar vermek ve non-parametrik testlere yönelmek bulgularımızı ve dolayısıyla çalışmamızı zayıflatabiliyor. Bunun sebebi parametrik testlerin non-parametrik testlerden daha güçlü olmasıdır. Şahsi görüşüm, etkili olduğu düşünülen bir araştırmada, tek bir normallik testi yapıp çıkan sonuca göre non-parametrik bir teste yönelmemek gerekiyor. Çünkü normalliğin incelenebildiği birden çok yöntem var ve normallik yakalanabilecekken non-parametrik bir testi kullanmak daha az güçlü bir analizi araştırmamızda kullanmamız anlamına geliyor. Non-parametrik bir testi kullanmadan önce verilerin kesinlikle normal dağılmadığını anlamamız gerekiyor. Bu noktada, analitik yöntemler yanında grafiklerin de önemini vurgulamamız gerekiyor.</p>
+<p> Veri sayısı az olduğunda normalliği yakalamak zor olabilir. Veri sayısının 30’u geçmesi verilerin normal dağıldığını göstermez. Örneklem büyüdükçe normale yaklaşan, ortalamanın örnekleme dağılımıdır. Bu nedenle büyük örneklemlerde t testi ve ANOVA, normallikten küçük sapmalardan daha az etkilenir. </p>
+<h2>2. Normallik Belirlemede Grafiksel Yöntem</h2>
+<figure>
+<p class="video"><a href="https://www.youtube.com/watch?v=QdZDFyoUOsE">Videoyu YouTube’da izleyin</a></p>
+<figcaption>SPSS Analizinde Grafiksel Yöntem</figcaption></figure>
+
+
+
+
+
+
+<p>Histogram, Q-Q Plot, Stem and Leaf ve Boxplot grafikleri yardımıyla, verilerin normallik varsayımını sağlayıp sağlamadığı hakkında yorum yapılır. Bahsettiğimiz grafikler aşağıda ayrıntısıyla açıklanacaktır. Sadece rakamlara göre verilerimizin normalliği hakkında yorum yapmanın bazı sakıncalarından dolayı aslında birçok usta istatistikçi, analitik testlerin yanında grafikleri de yorumlamanın daha doğru olacağını ifade eder. Bu yöntemin gerçekten tecrübe istediği aşikâr. Çünkü tamamen objektif değil ve yorumlamaya sübjektif bir bakış açısı karışmaktadır. Normalliğin incelenmesinde eğer tecrübenize güveniyorsanız, aslında grafikler bize çok şey anlatmaktadır. </p>
+<p>Spss uygulaması üzerinde normallik testleri nasıl yapılır, veriler nasıl düzenlenir, hangi durumlarda ne tür yorumlar yapılır adım adım inceleyeceğiz. </p>
+
+
+
+<h2>Normallik Testlerinin Uygulaması</h2>
+<p>Bu bölümde Analitik ve Grafiksel yöntemler, bir Spss çıktısında verilen sıra ile tek tek incelenecektir. </p>
+<p>Normallik testlerine ulaşmak için, Spss ana sayfasında yer alan <strong>Analyze…explore </strong>seçenekleri tıklanır (Şekil 1). </p>
+<figure><img alt="Normallik testlerine giriş yolu EXPLORE" loading="lazy" src="../gorsel/2019-02-image-1.png"/><figcaption>Şekil 1. Normallik testlerine giriş yolu</figcaption></figure>
+<p>Açılan pencerede, sol kısımda tüm veri grupları listelenir. Normallik testine tabi tutulacak veri setleri seçilir ve sağ kısımdaki boşluğa atılır (Şekil 2).</p>
+<figure><img alt="Normallik testi yapılacak verilerin seçilmesi, EXPLORE" loading="lazy" src="../gorsel/2019-02-image-3.png"/><figcaption>Şekil 2. Normallik testi yapılacak verilerin seçilmesi</figcaption></figure>
+<p>Şekil 2.’de sağ kısımda bulunan <strong>plots</strong> butonuna tıklanır ve Şekil 3.’te gösterilen pencere açılır. <strong>Stem and leaf</strong>, <strong>Histogram</strong> ve <strong>Normality plots with tests</strong> seçenekleri işaretlenir. Stem and Leafs ve Histogram grafikleri kullanmayacaksanız sadece Normality plots with tests seçeneğini işaretleyebilirsiniz. </p>
+<figure><img alt="Normallik testlerinin seçilmesi, spss" loading="lazy" src="../gorsel/2019-02-image-4.png"/><figcaption>Şekil 3. Normallik Testlerinin Seçilmesi </figcaption></figure>
+
+
+
+<h3>Şimdi açılan penceredeki tabloları tek tek inceleyelim.</h3>
+<p>Açılan sayfada listenin en başındaki tablodan kayıp-kaçak veri kontrolü yapılır. <strong>Kayıp-kaçak veri (missing values)</strong>, Spss’e veri girişi yapılırken meydana gelen hatalı girişleri (yanlış değer, boş hücre vb.) kontrol etmemize olanak tanır. Veri sayısı fazla ise gözle kontrolü zordur. Bu tabloyu inceleyerek hangi parametrede kaç kayıp veri olduğunu görebilirsiniz. Gördüğünüz gibi benim 523 adet deneğim vardı ve <strong>Valid N=523</strong>, <strong>Cases Missing N=0</strong> yazıyor.</p>
+<figure><img alt="Kaçak verilerin kontrolü normallik" loading="lazy" src="../gorsel/2019-02-image-7.png"/><figcaption>Şekil 4. Kayıp- Kaçak verilerin (Missing Values) kontrolü</figcaption></figure>
+<h2>Normallik Testleri ve Yorumlanması</h2>
+<h3>1. Analitik Yöntemlerle Normalliğin İncelenmesi</h3>
+<p>Şekil 4.te gösterildiği gibi verilerin tam ve doğru olduğu kontrol edildikten sonra <strong>Descriptives </strong>tablosu incelenebilir. Bu tablo bize normallik için oldukça önemli bilgiler vermektedir (Şekil 5).</p>
+<figure><img alt="Normallik İncelemesinde Betimsel (Descripties) Hesaplar Tablosu" loading="lazy" src="../gorsel/2019-02-Ekran-Alıntısı-1.png"/><figcaption>Şekil 5. Normallik İncelemesinde Betimsel (Descripties) Hesaplar Tablosu</figcaption></figure>
+<p>Bu kapsamda; </p>
+<p>1- Aritmetik ortalama (mean) , mod ve medyan (median) değerlerinin birbirine eşit ya da yakın olması, </p>
+<p>2- Skewness (çarpıklık) ve kurtosis (basıklık) değerlerinin ±1 sınırları içinde 0’a yakın olması, </p>
+<p>3- Skewness (çarpıklık) ve kurtosis (basıklık) değerlerinin kendi standart hatalarına (Std. Error) bölünmesi ile hesaplanan çarpıklık ve basıklık indekslerinin ±2 sınırları içinde 0’a yakın olması, normal dağılımın varlığına kanıt olarak değerlendirilmektedir (2-6). </p>
+<p>Normallik varsayımına yönelik incelemelerde betimsel (analitik) yöntemlerin, grafiksel yöntemlerle birlikte kullanılarak sonuçların birlikte değerlendirilmesi daha kesin kararlar vermemizde yardımcı olabilir (3, 7-8). </p>
+<h4>Shapiro-Wilk ve Kolmogorow Smirnow Testleri</h4>
+<p>Shapiro-Wilk ve Kolmogorov-Smirnov testleri, çok yaygın kullanılan normallik testleridir (Şekil 6).</p>
+<figure><img alt="Normallik İncelemesinde Shapiro-Wilk ve Kolmogorov-Smirnov testleri" loading="lazy" src="../gorsel/2019-02-Ekran-Alıntısı-2.png"/><figcaption>Şekil 6. Normallik İncelemesinde Shapiro-Wilk ve Kolmogorov-Smirnov testleri</figcaption></figure>
+<p>Veri sayımız 30’dan az ise kolmogorov-Smirnov tavsiye edilmiyor (1). Shapiro-Wilk testi, normallikten sapmayı yakalamada Kolmogorov-Smirnov testinden genellikle daha güçlüdür. Bu nedenle <strong>veri sayısı 30’dan fazla olduğunda da Shapiro-Wilk tercih edilebilir</strong>. Çok büyük örneklemlerde her iki test de önemsiz sapmaları anlamlı bulabilir. Böyle durumlarda grafikler ile çarpıklık ve basıklık değerleri birlikte değerlendirilmelidir. Hangi testi kullanacaksanız, normal dağılım olduğunu varsaymak için p&gt;0,05 (sig.) olması gerekiyor. Şekil 6.’da tüm p değerleri 0,05’ten küçük. Yani veriler normal dağılmıyor. </p>
+
+
+
+<h3>2. Grafiksel Yöntemlerle Normalliğin İncelenmesi </h3>
+<h4>Histogram</h4>
+<p>Yorumlaması en kolay grafik türüdür diyebiliriz. Veriler eğer normal dağılım gösteriyorsa, verilerin frekanslarını temsil eden çubuklar üst noktalarından birleştirildiğinde, grafik çan eğrisine benzer bir görünüm alır. Bu, verilerin normal dağıldığını gösterir. Ayrıca histogram grafiğine bakarak verilerin basıklık ve çarpıklığı hakkında da yorum yapılabilmektedir (Şekil 7).</p>
+<figure><img alt="Normallik İncelemesinde Histogram Grafiği" loading="lazy" src="../gorsel/2019-03-image-15.png"/><figcaption>Şekil 7. Normallik İncelemesinde Histogram Grafiği</figcaption></figure>
+<h4>Stem and Leaf</h4>
+<p>Stem-and-leaf yani gövde ve yaprak grafiği, teorik, görünüm yorumlama konularından histogram grafiğe çok benzemektedir. Fakat stem and leaf grafikte orijinal veriler kullanılır. Bu grafik türünde de, tıpkı histogram da olduğu gibi, minimum değer, maksimum değer, median ve frekans verileri bulunur ve bu verilere göre normal dağılım hakkında karar verilir. </p>
+<p>Sten and Leaf grafiği 3 bloktan oluşur. <strong>1. blok,</strong> verilerimizin sıklığını; <strong>2. blok</strong> stem yani verilerimizin en büyük ondalık rakamını, örneğin 24 için= 2 (20 anlamında); <strong>3. blok</strong> leaf yani verilerimizin daha alt basamak gruplarını, örneğin 24 için=4 ifade eder. Leaf rakamlarının çokluğu, o verilerin frekansının yüksek olduğu anlamına gelir ve bu ifade, eğer normal bir dağılım varsa, eğik bir çan şeklini alır. Lütfen Şekil 8.i inceleyiniz.</p>
+<figure><img alt="Stem and leaf Grafiği" loading="lazy" src="../gorsel/2019-03-image-16.png"/><figcaption>Şekil 8. Normallik İncelemesinde Stem and leaf Grafiği</figcaption></figure>
+<h4>Normal Q-Q Plot</h4>
+<p>Normal Q-Q grafiğinde amaç, elde edilen doğrusal çizginin altındaki ve üstündeki noktaların, değişkenin birim değerlerinin kuramsal dağılımından hangi düzeyde bir sapma gösterdiğini belirlemektir. Şekil 9’da görüldüğü gibi, değerler (noktalar) verilen çizgiye mümkün olan en paralel düzeyde ve düz olarak konumlanmalıdır. 45 derecelik eğimle oluşan çizgi, varsayımsal teorik değerler ile oluşurken, dairesel halkalara benzeyen noktalarla oluşan değerler, bizim gerçek değerlerimizdir.</p>
+<figure><img alt="Q-Q Plot Grafiği" loading="lazy" src="../gorsel/2019-03-image-14.png"/><figcaption>Şekil 9. Normallik İncelemesinde Q-Q Plot Grafiği</figcaption></figure>
+<h4>Detrended Normal Q-Q Plot</h4>
+<p>Detrended Normal Q-Q Plot, yani eğilimden arındırılmış Q-Q grafiği, Normal Q-Q grafiği ile aynı bilgileri gösterir, ancak farklı bir şekilde. Eğer veriler normal dağılıyorsa, grafik üzerindeki noktalar, yatay çizgi üzerinde (sıfır çizgisi) kümelenir ve herhangi bir şekil oluşturması beklenmez. Noktalar, gözlemlenen niceliklerde sapmanın büyüklüğünü ve yönünü gösterir. Her bir nokta, gözlenen dağılımdan beklenen dağılımın çıkarılması (gözlenen – beklenen) ile hesaplanır. Bu durum, Normal Q-Q grafiğinde eğilim çizgisinin altındaki bir noktanın, <em>gözlemlenen – beklenen &gt; 0</em> olduğu için, Detrended Normal Q-Q grafiğinde eğilim çizgisinin üzerinde görüneceği anlamına gelir.</p>
+<figure><img alt="Detrended Q-Q Plot Grafiği" loading="lazy" src="../gorsel/2019-03-image-13.png"/><figcaption>Şekil 10. Normallik İncelemesinde Detrended Q-Q Plot Grafiği</figcaption></figure>
+<h4>Box Plot</h4>
+<p>Box Plot, yani kutu grafiği; doğru yorumlanabilirse, tek başına bir çok bilgi verebilmesi sayesinde oldukça kullanışlı bir grafik türüdür. Şeklin en alt çizgisi minimum değeri, kutunun en alt çizgisi %25’lik 1. çeyreği, kutunun tam ortasındaki çizgi median yani %50′ lik 2. çeyreği, kutunun üst çizgisi %75′ lik 3. çeyreği, şeklin en üst çizgisi ise maksimum değeri temsil eder. Ayrıca (a.) olarak gösterilen alan, minimum değer ile 1. çeyrek arasındaki uzaklığı, (b.) olarak gösterilen alan ise 3. çeyrek ve maksimum değer arasındaki uzaklığı gösterir. Lütfen aşağıda verilen şekli inceleyiniz.</p>
+<figure><img alt="Box Plot Kutu Grafiği İncelemesi" loading="lazy" src="../gorsel/2019-03-box-plot.png"/><figcaption>Şekil 11. Normallik İncelemesinde Box Plot Kutu Grafiği İncelemesi</figcaption></figure>
+<p>Normal dağılım varsayımı için;</p>
+<p>1.Median çizgisi; 1. çeyrek ve 3. çeyrek çizgilerinin mümkün olduğunca ortasında olmalıdır.</p>
+<p>2.Minimum Değer çizgisi ile 1. çeyrek çizgisi arasındaki (a.) mesafesi ve maksimum değer çizgisi ile 3. çeyrek çizgisi arasındaki (b.) mesafe mümkün olduğunca eşit uzaklıkta olmalıdır.</p>
+<p>Eğer bu iki koşul sağlanabiliyorsa, verilerimizin normal dağıldığı varsayılabilir.</p>
+<figure><img alt="Normal Dağılım Gösteren ve Göstermeyen Box Plot Kutu Grafiği" loading="lazy" src="../gorsel/2019-03-image-11.png"/><figcaption>Şekil 12. Normallik İncelemesinde, Normal Dağılım Gösteren ve Göstermeyen Box Plot Kutu Grafiği</figcaption></figure>
+
+
+
+<h2>Sonuç</h2>
+<p>Normal dağılımın test edilmesi ve alınan sonuca göre doğru analizlerin yapılması, çalışmamızın doğru rapor edilmesi adına önemlidir. Kaliteli bir analize tabi tutulmayan bir çalışmanın geçerli ve güvenilir bilgileri sunması beklenemez. Bu açıdan, çalışmamızda kullanacağımız verilerin dağılımı ile ilgili, yukarıda verilen yöntemlerin bir arada kullanılması, daha sağlıklı sonuçlar alabilmemizi sağlayacaktır.</p>
+
+
+
+<h2>Kaynakça</h2>
+<p>1- <a href="https://www.toraks.org.tr/uploadFiles/book/file/962014105211-2629.pdf">Kul, S. (2014). Uygun istatistiksel test seçim klavuzu. </a><em><a href="https://www.toraks.org.tr/uploadFiles/book/file/962014105211-2629.pdf">Plevra Bülteni</a></em><a href="https://www.toraks.org.tr/uploadFiles/book/file/962014105211-2629.pdf">, </a><em><a href="https://www.toraks.org.tr/uploadFiles/book/file/962014105211-2629.pdf">8</a></em><a href="https://www.toraks.org.tr/uploadFiles/book/file/962014105211-2629.pdf">(2), 26-29.</a></p>
+<p>2- Tabachnick, B. G., Fidell, L. S., &amp; Ullman, J. B. (2007). <em>Using multivariate statistics</em> (Vol. 5). Boston, MA: Pearson. </p>
+<p>3- McKillup, S. (2011). <em>Statistics explained: an introductory guide for life scientists</em>. Cambridge University Press.</p>
+<p>4- Wilcox, R. (2011). <em>Modern statistics for the social and behavioral sciences: A practical introduction</em>. CRC press.</p>
+<p>5- Howitt, D., &amp; Cramer, D. (2011). <em>Introduction to SPSS statistics in psychology: for version 19 and earlier</em>. Pearson.</p>
+<p>6- Lind, D. A., Marchal, W. G., &amp; Wathen, S. A. (2006). <em>Basic statistics for business &amp; economics</em>. Boston: McGraw-Hill/Irwin.</p>
+<p>7- <a href="https://books.google.com.tr/books?hl=tr&amp;lr=&amp;id=j05YBAAAQBAJ&amp;oi=fnd&amp;pg=PP13&amp;dq=Understanding+educational+statistics+using+Microsoft+Excel+and+SPSS&amp;ots=0eCuwQ-eco&amp;sig=nxspq7SGqVSPOP6S1eW0WkKBWE4&amp;redir_esc=y#v=onepage&amp;q=Understanding%20educational%20statistics%20using%20Microsoft%20Excel%20and%20SPSS&amp;f=false">Abbott, M. L. (2014). </a><em><a href="https://books.google.com.tr/books?hl=tr&amp;lr=&amp;id=j05YBAAAQBAJ&amp;oi=fnd&amp;pg=PP13&amp;dq=Understanding+educational+statistics+using+Microsoft+Excel+and+SPSS&amp;ots=0eCuwQ-eco&amp;sig=nxspq7SGqVSPOP6S1eW0WkKBWE4&amp;redir_esc=y#v=onepage&amp;q=Understanding%20educational%20statistics%20using%20Microsoft%20Excel%20and%20SPSS&amp;f=false">Understanding educational statistics using Microsoft Excel and SPSS</a></em><a href="https://books.google.com.tr/books?hl=tr&amp;lr=&amp;id=j05YBAAAQBAJ&amp;oi=fnd&amp;pg=PP13&amp;dq=Understanding+educational+statistics+using+Microsoft+Excel+and+SPSS&amp;ots=0eCuwQ-eco&amp;sig=nxspq7SGqVSPOP6S1eW0WkKBWE4&amp;redir_esc=y#v=onepage&amp;q=Understanding%20educational%20statistics%20using%20Microsoft%20Excel%20and%20SPSS&amp;f=false">. John Wiley &amp; Sons.</a></p>
+<p>8- <a href="https://books.google.com.tr/books?hl=tr&amp;lr=&amp;id=2h4oWPpMm2kC&amp;oi=fnd&amp;pg=PR7&amp;dq=Methods+for+statistical+data+analysis+of+multivariate+observations+(Second+edition).&amp;ots=zf7U9XrbkF&amp;sig=UwEbhWXN5V-2LEpntVoMD0fZqa0&amp;redir_esc=y#v=onepage&amp;q=Methods%20for%20statistical%20data%20analysis%20of%20multivariate%20observations%20(Second%20edition).&amp;f=false">Gnanadesikan, R. (2011). </a><em><a href="https://books.google.com.tr/books?hl=tr&amp;lr=&amp;id=2h4oWPpMm2kC&amp;oi=fnd&amp;pg=PR7&amp;dq=Methods+for+statistical+data+analysis+of+multivariate+observations+(Second+edition).&amp;ots=zf7U9XrbkF&amp;sig=UwEbhWXN5V-2LEpntVoMD0fZqa0&amp;redir_esc=y#v=onepage&amp;q=Methods%20for%20statistical%20data%20analysis%20of%20multivariate%20observations%20(Second%20edition).&amp;f=false">Methods for statistical data analysis of multivariate observations</a></em><a href="https://books.google.com.tr/books?hl=tr&amp;lr=&amp;id=2h4oWPpMm2kC&amp;oi=fnd&amp;pg=PR7&amp;dq=Methods+for+statistical+data+analysis+of+multivariate+observations+(Second+edition).&amp;ots=zf7U9XrbkF&amp;sig=UwEbhWXN5V-2LEpntVoMD0fZqa0&amp;redir_esc=y#v=onepage&amp;q=Methods%20for%20statistical%20data%20analysis%20of%20multivariate%20observations%20(Second%20edition).&amp;f=false"> (Vol. 321). John Wiley &amp; Sons.</a></p>
+<p class="g">Yazan: Doç. Dr. Cengiz Ölmez</p></article></main>
+<footer><div class="w"><div><img src="../argamak-yatay.svg" width="291" height="56" alt="Argamak"><p>Yazılar genel bilgi verir, hekiminizin önerisinin yerini tutmaz. Bu sitede reklam, izleme aracı ve çerez yoktur.</p></div><ul><li><a href="../yazilar.html">Yazılar</a></li><li><a href="../testler.html">Performans testleri</a></li><li><a href="../pys.html">Argamak PYS</a></li><li><a href="../destek.html">Destek</a></li><li><a href="https://cengizolmez.github.io/proje-panosu/gizlilik.html">Gizlilik politikası</a></li></ul></div></footer>
+</body></html>
