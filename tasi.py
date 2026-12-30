@@ -1,7 +1,7 @@
 """cengizolmez.com yazılarını argamak.com.tr için sade sayfalara çevirir, eski adres için yönlendirme sayfaları üretir.
 Kullanım: python tasi.py KAYNAK CIKTI YONLENDIRME   (KAYNAK: site adresi ya da daha önce saklanmış klasör)
 SAKLA=klasör verilirse indirilen her şey o klasöre yazılır; eski site kapandıktan sonra KAYNAK olarak bu klasör kullanılır."""
-import sys,json,re,html,os,unicodedata,urllib.request,urllib.parse,pathlib
+import shutil,sys,json,re,html,os,unicodedata,urllib.request,urllib.parse,pathlib
 from bs4 import BeautifulSoup,Comment
 K,C,Y=sys.argv[1],pathlib.Path(sys.argv[2]),pathlib.Path(sys.argv[3])
 ESKI,YENI='cengizolmez.com','https://argamak.com.tr'
@@ -326,7 +326,8 @@ for g in CIKAR:(Y/g).mkdir(exist_ok=True);(Y/g/'index.html').write_text(yon(f"{Y
 for g in adres:(Y/g).mkdir(exist_ok=True);(Y/g/'index.html').write_text(yon(f'{YENI}/{g}/'),encoding='utf8')
 for ad in('index.html','404.html'):(Y/ad).write_text(yon(YENI+'/'),encoding='utf8')
 (Y/'CNAME').write_text(ESKI+'\n');(C/'CNAME').write_text('argamak.com.tr\n')
-(C/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{YENI}/{a}</loc></url>' for a in['','yazilar.html','testler.html','pys.html','destek.html']+[y['u']+'.html' for y in json.load(open('yazilar.json',encoding='utf8'))]+[g+'/' for g in adres])+'</urlset>',encoding='utf8')
+(C/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{YENI}/{a}</loc></url>' for a in['','yazilar.html','testler.html','pys.html','destek.html']+[y['u']+'.html' for y in json.load(open('yazilar.json',encoding='utf8'))]+[g+'/' for g in adres]+(['en/']+['en/'+a+'.html' for a in['articles','app','support']+[y['e'] for y in json.load(open('yazilar-en.json',encoding='utf8'))]] if os.path.exists('yazilar-en.json') else []))+'</urlset>',encoding='utf8')
+if os.path.isdir('en'):shutil.copytree('en',C/'en',dirs_exist_ok=True)
 (C/'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {YENI}/sitemap.xml\n')
 (C/'tasima-raporu.json').write_text(json.dumps(rapor,ensure_ascii=False,indent=1),encoding='utf8')
 print(len(adres),'yazı;',{k:len(v) for k,v in rapor.items()})
