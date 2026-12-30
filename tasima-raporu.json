@@ -1,0 +1,234 @@
+{
+ "yazi": [
+  {
+   "slug": "olmez-yuksek-taekwondoda-kyorugi-performans-degerlendirme-olceginin-gelistirilmesi",
+   "baslik": "Ölmez & Yüksek Taekwondo’da Kyorugi Performans Değerlendirme Ölçeğinin Geliştirilmesi",
+   "karakter": 23568,
+   "gorsel": 5
+  },
+  {
+   "slug": "covid-19-outbreak-taekwondo-performance-sport-cengizolmez",
+   "baslik": "Covid-19 Koşullarında Elit Taekwondo Sporcularının Performans Durumlarının İncelenmesi: Karma Bir Çalışma",
+   "karakter": 25458,
+   "gorsel": 5
+  },
+  {
+   "slug": "anaerobik-gucun-tespiti",
+   "baslik": "Sıçrama ve Anaerobik Gücün Tespiti",
+   "karakter": 4358,
+   "gorsel": 0
+  },
+  {
+   "slug": "1-maksimum-tekrar-testi",
+   "baslik": "1 Maksimum Tekrar Testi",
+   "karakter": 12280,
+   "gorsel": 0
+  },
+  {
+   "slug": "modifiye-bass-balance-test",
+   "baslik": "Modifiye Bass Balance Test",
+   "karakter": 5221,
+   "gorsel": 0
+  },
+  {
+   "slug": "flamingo-denge-testi",
+   "baslik": "Flamingo Denge Testi",
+   "karakter": 2472,
+   "gorsel": 1
+  },
+  {
+   "slug": "pliometrik-antrenman",
+   "baslik": "Pliometrik Antrenman",
+   "karakter": 17943,
+   "gorsel": 0
+  },
+  {
+   "slug": "hewitt-tenis-testi",
+   "baslik": "Hewitt Tenis Performansı Testi",
+   "karakter": 4157,
+   "gorsel": 1
+  },
+  {
+   "slug": "rast-anaerobik-guc-testi",
+   "baslik": "RAST-Running Based Anaerobic Sprint Test",
+   "karakter": 4557,
+   "gorsel": 1
+  },
+  {
+   "slug": "wingate-anaerobik-guc-testi",
+   "baslik": "Wingate Anaerobik Güç Testi",
+   "karakter": 8223,
+   "gorsel": 0
+  },
+  {
+   "slug": "toparlanma-surecinde-posturun-onemi",
+   "baslik": "Toparlanma Sürecinde Postürün Önemi",
+   "karakter": 9048,
+   "gorsel": 0
+  },
+  {
+   "slug": "30-15-aralikli-fitness-test",
+   "baslik": "30-15 Aralıklı Fitness Test",
+   "karakter": 7337,
+   "gorsel": 1
+  },
+  {
+   "slug": "split-spagat-esneklik-testi",
+   "baslik": "Split (Spagat) Esneklik Testi",
+   "karakter": 4108,
+   "gorsel": 1
+  },
+  {
+   "slug": "back-scratch-omuz-esnekligi-testi",
+   "baslik": "Back Scratch (Omuz Esnekliği) Testi",
+   "karakter": 2142,
+   "gorsel": 3
+  },
+  {
+   "slug": "yildiz-denge-testi-star-excursion",
+   "baslik": "Yıldız Denge Testi (Star Excursion)",
+   "karakter": 6389,
+   "gorsel": 1
+  },
+  {
+   "slug": "v-sit-and-reach-test",
+   "baslik": "V-Sit and Reach Test",
+   "karakter": 2093,
+   "gorsel": 1
+  },
+  {
+   "slug": "otur-eris-esneklik-testi",
+   "baslik": "Otur Eriş Esneklik Testi",
+   "karakter": 3222,
+   "gorsel": 0
+  },
+  {
+   "slug": "yon-degistirme-testleri",
+   "baslik": "Yön Değiştirme Testleri",
+   "karakter": 2235,
+   "gorsel": 2
+  },
+  {
+   "slug": "conconi-anaerobik-esik-testi",
+   "baslik": "Conconi Anaerobik Eşik Testi",
+   "karakter": 5074,
+   "gorsel": 6
+  },
+  {
+   "slug": "yo-yo-intermittent-endurance",
+   "baslik": "Yo-Yo Intermittent Endurance",
+   "karakter": 7235,
+   "gorsel": 1
+  },
+  {
+   "slug": "yo-yo-intermittent-recovery",
+   "baslik": "Yo-Yo Intermittent Recovery",
+   "karakter": 11595,
+   "gorsel": 1
+  },
+  {
+   "slug": "yo-yo-endurance-testi",
+   "baslik": "Yo-Yo Endurance Testi",
+   "karakter": 6104,
+   "gorsel": 1
+  },
+  {
+   "slug": "mekik-kosusu-shuttle-run-beep-test",
+   "baslik": "Mekik Koşusu Testi (Shuttle Run)",
+   "karakter": 7970,
+   "gorsel": 6
+  },
+  {
+   "slug": "dayaniklilik-endurance",
+   "baslik": "Dayanıklılık ve Gelişim Yöntemleri",
+   "karakter": 15331,
+   "gorsel": 0
+  },
+  {
+   "slug": "yoyo-dayaniklilik-testleri",
+   "baslik": "Yo-Yo Dayanıklılık Testleri",
+   "karakter": 2475,
+   "gorsel": 0
+  },
+  {
+   "slug": "ceviklik-agility-testleri",
+   "baslik": "Çeviklik",
+   "karakter": 8935,
+   "gorsel": 2
+  },
+  {
+   "slug": "esneklik-flexibility-testleri",
+   "baslik": "Esneklik ve Parametreleri",
+   "karakter": 2776,
+   "gorsel": 3
+  },
+  {
+   "slug": "denge-balance-testleri",
+   "baslik": "Denge ve Ölçüm Yöntemleri",
+   "karakter": 2514,
+   "gorsel": 0
+  },
+  {
+   "slug": "sicrama-jumping-testleri",
+   "baslik": "Sıçrama (Jumping) Testleri",
+   "karakter": 3616,
+   "gorsel": 0
+  },
+  {
+   "slug": "namaz-ve-saglik",
+   "baslik": "İbadet, Namaz, Sağlık ve Spor",
+   "karakter": 3678,
+   "gorsel": 0
+  },
+  {
+   "slug": "split-file-ve-select-cases-komutlari",
+   "baslik": "Split File ve Select Cases Komutları",
+   "karakter": 3741,
+   "gorsel": 6
+  },
+  {
+   "slug": "normallik-testleri-spss",
+   "baslik": "Normallik Testleri-Spss",
+   "karakter": 12709,
+   "gorsel": 12
+  },
+  {
+   "slug": "bilimsel-makale-yazimi",
+   "baslik": "Bilimsel Makale Yazımı",
+   "karakter": 8698,
+   "gorsel": 0
+  }
+ ],
+ "gorsel_hata": [
+  "https://cdn.omnicalculator.com/embed/omni-calculator-logo-long.svg",
+  "https://www.scienceforsport.com/wp-content/uploads/2018/02/Figure-1.jpg",
+  "https://i2.wp.com/datateknikmed.com/wp-content/uploads/2017/12/894-1.jpg?fit=500%2C500",
+  "http://www.rehabtechnology.com.au/images/Products/PhysioTrainer/PhysioTrainer_Table_881_L.jpg",
+  "https://cdn.pixabay.com/photo/2016/03/09/09/14/books-1245690_960_720.jpg"
+ ],
+ "dis_dosya": [],
+ "cikan_baglanti": [
+  "olmez-yuksek-taekwondoda-kyorugi-performans-degerlendirme-olceginin-gelistirilmesi: https://cengizolmez.com/vucut-tipleri-ve-antropometrik-somatotip/",
+  "1-maksimum-tekrar-testi: https://cengizolmez.com/kuvvet-ve-temel-bilesenleri/",
+  "1-maksimum-tekrar-testi: https://cengizolmez.com/kuvvet-ve-temel-bilesenleri/",
+  "1-maksimum-tekrar-testi: https://cengizolmez.com/kuvvet-ve-temel-bilesenleri/",
+  "namaz-ve-saglik: https://cengizolmez.com/kuvvet-strength-testleri/",
+  "normallik-testleri-spss: https://cengizolmez.com/danismanlik-hizmetleri/"
+ ],
+ "bos": [],
+ "gorsel_cikan": [
+  "2019-02-image-10.png",
+  "2019-03-pliometri.jpg",
+  "2019-03-image-12.png",
+  "2019-03-Ekran-Alıntısı-1.png",
+  "2019-03-image-5.png",
+  "2019-03-image-6.png",
+  "2019-03-image-7.png",
+  "2019-02-image-64.png",
+  "2019-02-image-28.png",
+  "2019-04-image-11.png",
+  "2019-02-image-10.png",
+  "2019-02-image-11.png"
+ ],
+ "duzeltme_yok": []
+}
